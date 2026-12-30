@@ -58,7 +58,7 @@ feed discovery as documented.
 2. On a Mac, create a **Developer ID Application** certificate using the developer account/Xcode or Apple's Certificates portal. Export the certificate **and its private key** from Keychain Access as a password-protected `.p12`. A certificate-only `.cer` is insufficient. Developer ID Installer is not required for this DMG distribution.
 3. In [App Store Connect](https://appstoreconnect.apple.com/access/integrations/api), create a team API key usable with notarization, using an appropriate role such as Developer. Retain its one-time `.p8` download, Key ID, and Issuer ID. This workflow uses a team key with an issuer, not an individual API key.
 4. Find your 10-character Apple Team ID in the [developer membership account](https://developer.apple.com/account).
-5. Add the following repository Actions secrets in [agentgrep's secret settings](https://github.com/ar4ft/agentgrep/settings/secrets/actions). Do not send private keys or passwords in chat.
+5. Add the following repository Actions secrets in [agentgrep's secret settings](https://github.com/arafkt/agentgrep/settings/secrets/actions). Do not send private keys or passwords in chat.
 
 | Secret | Value |
 | --- | --- |
@@ -107,7 +107,7 @@ A standalone command-line executable cannot carry a stapled ticket, and tar arch
 
 ## Install the first signed release
 
-Download the architecture-specific DMG from [GitHub releases](https://github.com/ar4ft/agentgrep/releases), open it, and copy `agx` into a directory owned and writable by your user. For example, from the mounted image:
+Download the architecture-specific DMG from [GitHub releases](https://github.com/arafkt/agentgrep/releases), open it, and copy `agx` into a directory owned and writable by your user. For example, from the mounted image:
 
 ```sh
 mkdir -p ~/.local/bin

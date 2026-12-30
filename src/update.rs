@@ -13,7 +13,7 @@ use std::{
     time::Duration,
 };
 
-const REPOSITORY: &str = "ar4ft/agentgrep";
+const REPOSITORY: &str = "arafkt/agentgrep";
 const LABEL: &str = "dev.agentgrep.updater";
 const BINARY_ID: &str = "dev.agentgrep.agx";
 const IMAGE_ID: &str = "dev.agentgrep.agx.diskimage";
@@ -956,6 +956,9 @@ mod tests {
             digest: Some(format!("sha256:{}", "a".repeat(64))),
         });
         assert!(image_asset(&release, &version, "aarch64-apple-darwin").is_ok());
+        release.assets[0].browser_download_url =
+            format!("https://github.com/ar4ft/agentgrep/releases/download/v1.0.0/{name}");
+        assert!(image_asset(&release, &version, "aarch64-apple-darwin").is_err());
         release.assets[0].browser_download_url = "https://github.com.evil.test/update.dmg".into();
         assert!(image_asset(&release, &version, "aarch64-apple-darwin").is_err());
         release.assets[0].browser_download_url =
@@ -1121,6 +1124,10 @@ mod tests {
         let mut r = archive_release("v9.0.0", true, false, platform);
         assert!(archive_asset(&r, &version, platform).is_ok());
         let good = r.assets[0].clone();
+        assert_eq!(REPOSITORY, "arafkt/agentgrep");
+        r.assets[0].browser_download_url =
+            good.browser_download_url.replace("arafkt/agentgrep", "ar4ft/agentgrep");
+        assert!(archive_asset(&r, &version, platform).is_err());
         r.assets[0].browser_download_url = "https://evil.test/archive".into();
         assert!(archive_asset(&r, &version, platform).is_err());
         r.assets[0] = good.clone();

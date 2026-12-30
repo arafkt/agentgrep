@@ -4,7 +4,7 @@ Apple Silicon and Intel Macs can install the prebuilt executable without Rust,
 Homebrew, sudo, jq, or Python:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ar4ft/agentgrep/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/arafkt/agentgrep/main/scripts/install.sh | sh
 ```
 
 This installs the **newest published release, including development prereleases**.
@@ -12,7 +12,7 @@ Current releases are unsigned development builds; the installer prints that
 status. Apple credentials are not configured yet. For production releases only:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ar4ft/agentgrep/main/scripts/install.sh | sh -s -- --stable
+curl -fsSL https://raw.githubusercontent.com/arafkt/agentgrep/main/scripts/install.sh | sh -s -- --stable
 ```
 
 `--stable` fails if there is no production release. It also rejects an explicitly
@@ -33,13 +33,13 @@ To select a specific release, use its versioned script and
 pin the binary version too (a release's script otherwise still selects latest):
 
 ```sh
-curl -fsSL https://github.com/ar4ft/agentgrep/releases/download/v0.3.4/install.sh | sh -s -- --version 0.3.4
+curl -fsSL https://github.com/arafkt/agentgrep/releases/download/v0.3.4/install.sh | sh -s -- --version 0.3.4
 ```
 
 Alternatively, download and inspect the script before executing it:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ar4ft/agentgrep/main/scripts/install.sh -o install-agx.sh
+curl -fsSL https://raw.githubusercontent.com/arafkt/agentgrep/main/scripts/install.sh -o install-agx.sh
 less install-agx.sh
 sh install-agx.sh --version 0.3.4 --prefix "$HOME/.agx" --no-modify-path
 "$HOME/.agx/bin/agx" --version

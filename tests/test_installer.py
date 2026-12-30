@@ -37,6 +37,11 @@ assert args[args.index('--proto')+1] == '=https'
 assert args[args.index('--proto-redir')+1] == '=https'
 url = next(a for a in args if a.startswith('https://'))
 path = urlparse(url).path
+host = urlparse(url).hostname
+assert ((host == 'api.github.com' and
+         (path == '/repos/arafkt/agentgrep/releases' or path.startswith('/repos/arafkt/agentgrep/releases/'))) or
+        (host == 'github.com' and
+         (path == '/arafkt/agentgrep/releases.atom' or path.startswith('/arafkt/agentgrep/releases/')))), url
 fixture = Path(os.environ['INSTALL_FIXTURE'])
 if urlparse(url).hostname == 'api.github.com' and (fixture / 'block-api').exists():
     print('fixture HTTP 403', file=sys.stderr)
@@ -177,8 +182,8 @@ Path(args[args.index('-o')+1]).write_bytes(source.read_bytes())
         (self.fixture / "block-api").touch()
         (self.fixture / "releases.atom").write_text(
             '<feed><entry>\n'
-            '  <link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/v999.0.0"/>\n'
-            f'  <link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/v{self.version}"/>\n'
+            '  <link rel="alternate" type="text/html" href="https://github.com/arafkt/agentgrep/releases/tag/v999.0.0"/>\n'
+            f'  <link rel="alternate" type="text/html" href="https://github.com/arafkt/agentgrep/releases/tag/v{self.version}"/>\n'
             '<content>&lt;link href="evil"/&gt;</content>\n</entry></feed>\n')
         result = self.run_installer("--no-modify-path")
         self.assertIn("public release feed", result.stderr)
@@ -191,8 +196,9 @@ Path(args[args.index('-o')+1]).write_bytes(source.read_bytes())
     def test_blocked_api_feed_rejects_escaped_body_links_and_unsafe_tags(self):
         (self.fixture / "block-api").touch()
         for feed in (
-            '<feed><entry><content>&lt;link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/v999.0.0"/&gt;</content></entry></feed>',
-            '<feed>\n<link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/../../escape"/>\n</feed>',
+            f'<feed><entry>\n<link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/v{self.version}"/>\n</entry></feed>',
+            '<feed><entry><content>&lt;link rel="alternate" type="text/html" href="https://github.com/arafkt/agentgrep/releases/tag/v999.0.0"/&gt;</content></entry></feed>',
+            '<feed>\n<link rel="alternate" type="text/html" href="https://github.com/arafkt/agentgrep/releases/tag/../../escape"/>\n</feed>',
         ):
             (self.fixture / "releases.atom").write_text(feed)
             self.run_installer(success=False)

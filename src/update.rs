@@ -1125,8 +1125,9 @@ mod tests {
         assert!(archive_asset(&r, &version, platform).is_ok());
         let good = r.assets[0].clone();
         assert_eq!(REPOSITORY, "arafkt/agentgrep");
-        r.assets[0].browser_download_url =
-            good.browser_download_url.replace("arafkt/agentgrep", "ar4ft/agentgrep");
+        r.assets[0].browser_download_url = good
+            .browser_download_url
+            .replace("arafkt/agentgrep", "ar4ft/agentgrep");
         assert!(archive_asset(&r, &version, platform).is_err());
         r.assets[0].browser_download_url = "https://evil.test/archive".into();
         assert!(archive_asset(&r, &version, platform).is_err());

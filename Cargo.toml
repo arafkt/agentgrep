@@ -4,7 +4,7 @@ version = "0.3.4"
 edition = "2024"
 license = "MIT"
 description = "Local source evidence for coding agents"
-repository = "https://github.com/ar4ft/agentgrep"
+repository = "https://github.com/arafkt/agentgrep"
 
 [[bin]]
 name = "agx"

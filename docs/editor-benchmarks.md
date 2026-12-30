@@ -24,7 +24,7 @@ Remaining limits: linear cached scans, no global candidate postings, reparsing a
 
 ## Native Mac validation
 
-[Native CI run 37493947952](https://github.com/ar4ft/agentgrep/actions/runs/37493947952) passed Linux, Apple Silicon and Intel validation at source commit `5a5618f71ec4d31a38e05441ce45c8fba2d9a898`. Each Mac job passed 24 Rust tests and 26 Python tests, release build, optional-adapter fixtures, normal Cargo installation, the native Rust editor adapter example, and the 1,000-file benchmark. Downloaded Mac executable headers were checked for their native CPU architecture. These checks do not validate nain GUI integration.
+[Native CI run 37493947952](https://github.com/arafkt/agentgrep/actions/runs/37493947952) passed Linux, Apple Silicon and Intel validation at source commit `5a5618f71ec4d31a38e05441ce45c8fba2d9a898`. Each Mac job passed 24 Rust tests and 26 Python tests, release build, optional-adapter fixtures, normal Cargo installation, the native Rust editor adapter example, and the 1,000-file benchmark. Downloaded Mac executable headers were checked for their native CPU architecture. These checks do not validate nain GUI integration.
 
 | Native platform | Cold index (ms) | Warm text (ms) | Warm symbol (ms) | Warm ranked (ms) |
 | --- | ---: | ---: | ---: | ---: |

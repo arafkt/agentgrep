@@ -1,13 +1,13 @@
 # Integrating agentgrep with nain
 
-**This change prepares agentgrep. It does not add a panel to current nain.** Nain currently has no extension API for custom sidebar panels or search providers. Installing agx, its agent skill, or the example adapter does not create “Code Search”. A separately authorized native change in [ar4ft/nainzed](https://github.com/ar4ft/nainzed) is required. No nain files are modified here.
+**This change prepares agentgrep. It does not add a panel to current nain.** Nain currently has no extension API for custom sidebar panels or search providers. Installing agx, its agent skill, or the example adapter does not create “Code Search”. A separately authorized native change in [arafkt/ned](https://github.com/arafkt/ned) is required. No nain files are modified here.
 
-Reviewed nain `main` commit: `ac4785f6dfcc2e6d4fd68d1cb98fdc99da9ebed2`. The reviewed nain README enforces no AI startup and removed telemetry. Its existing native [`workspace::dock::Panel`](https://github.com/ar4ft/nainzed/blob/main/crates/workspace/src/dock.rs) trait supports dock position, focus, rendering, icon and toggle action, but is not a public extension search-provider API. Use that native foundation rather than reintroducing an agent panel or AI provider registry.
+Reviewed nain `main` commit: `ac4785f6dfcc2e6d4fd68d1cb98fdc99da9ebed2`. The reviewed nain README enforces no AI startup and removed telemetry. Its existing native [`workspace::dock::Panel`](https://github.com/arafkt/ned/blob/main/crates/workspace/src/dock.rs) trait supports dock position, focus, rendering, icon and toggle action, but is not a public extension search-provider API. Use that native foundation rather than reintroducing an agent panel or AI provider registry.
 
 ## Install and executable discovery
 
 ```sh
-git clone https://github.com/ar4ft/agentgrep.git
+git clone https://github.com/arafkt/agentgrep.git
 cd agentgrep
 cargo install --path . --locked
 agx --version

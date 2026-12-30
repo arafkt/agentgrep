@@ -92,7 +92,7 @@ def main():
             return
         signed_request_allowed(args.signed, os.environ.get("GITHUB_EVENT_NAME", ""))
         validate_artifacts(args.out, args.tag[1:], args.signed)
-        repository = os.environ.get("GITHUB_REPOSITORY", "ar4ft/agentgrep")
+        repository = os.environ.get("GITHUB_REPOSITORY", "arafkt/agentgrep")
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         tag_commit = json.loads(gh(["api", f"repos/{repository}/commits/{args.tag}"]))["sha"]
         if tag_commit != head:

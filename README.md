@@ -49,7 +49,7 @@ below once to gain `update-pre`.
 Install the prebuilt `agx` into `~/.agx/bin` without Rust or sudo:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ar4ft/agentgrep/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/arafkt/agentgrep/main/scripts/install.sh | sh
 ```
 
 This selects the newest published release, including unsigned development prereleases,

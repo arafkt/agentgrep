@@ -121,7 +121,7 @@ HELP
     trap 'exit 130' INT
     trap 'exit 143' TERM HUP
     agx_tmp=$(mktemp -d "$agx_prefix/.install.XXXXXXXX")
-    agx_api=https://api.github.com/repos/ar4ft/agentgrep/releases
+    agx_api=https://api.github.com/repos/arafkt/agentgrep/releases
     if [ "$agx_version" = latest ]; then
         if [ "$agx_channel" = stable ]; then agx_metadata_url=$agx_api/latest
         else agx_metadata_url=$agx_api'?per_page=20'; fi
@@ -133,16 +133,16 @@ HELP
         [ "$agx_channel" != stable ] || fail 'production release metadata is unavailable; refusing to weaken --stable'
         if [ "$agx_version" = latest ]; then
             printf 'GitHub API unavailable; checking the public release feed.\n' >&2
-            download https://github.com/ar4ft/agentgrep/releases.atom "$agx_tmp/releases.atom" || fail 'GitHub API and release feed are unavailable'
+            download https://github.com/arafkt/agentgrep/releases.atom "$agx_tmp/releases.atom" || fail 'GitHub API and release feed are unavailable'
             # The feed also includes bare tags. Probe native asset availability
             # before selecting a version; release bodies are XML-escaped and
             # cannot supply literal matching links. Bound candidate probes.
-            sed -n 's@^[[:space:]]*<link rel="alternate" type="text/html" href="https://github.com/ar4ft/agentgrep/releases/tag/\([^"]*\)"/>[[:space:]]*$@\1@p' "$agx_tmp/releases.atom" | awk 'NR<=20 {print}' > "$agx_tmp/feed-tags"
+            sed -n 's@^[[:space:]]*<link rel="alternate" type="text/html" href="https://github.com/arafkt/agentgrep/releases/tag/\([^"]*\)"/>[[:space:]]*$@\1@p' "$agx_tmp/releases.atom" | awk 'NR<=20 {print}' > "$agx_tmp/feed-tags"
             agx_release=
             while IFS= read -r agx_feed_tag; do
                 printf '%s\n' "$agx_feed_tag" | LC_ALL=C grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$' || continue
                 agx_probe=agx-${agx_feed_tag#v}-$agx_target
-                if download "https://github.com/ar4ft/agentgrep/releases/download/$agx_feed_tag/$agx_probe.sha256" "$agx_tmp/feed-checksum" 2> "$agx_tmp/feed-error"; then
+                if download "https://github.com/arafkt/agentgrep/releases/download/$agx_feed_tag/$agx_probe.sha256" "$agx_tmp/feed-checksum" 2> "$agx_tmp/feed-error"; then
                     agx_release=$agx_feed_tag'|unknown|false'
                     break
                 fi
@@ -167,7 +167,7 @@ HELP
     esac
     agx_version=${agx_tag#v}
     agx_bundle=agx-$agx_version-$agx_target
-    agx_url=https://github.com/ar4ft/agentgrep/releases/download/$agx_tag/$agx_bundle
+    agx_url=https://github.com/arafkt/agentgrep/releases/download/$agx_tag/$agx_bundle
     printf 'Downloading agx %s for %s\n' "$agx_version" "$agx_target"
     download "$agx_url.tar.gz" "$agx_tmp/archive.tar.gz" || fail 'archive download failed'
     download "$agx_url.sha256" "$agx_tmp/checksum" || fail 'checksum download failed'
